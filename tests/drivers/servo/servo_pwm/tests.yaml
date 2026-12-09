@@ -1,0 +1,22 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 Sylvain Mosnier
+# SPDX-License-Identifier: Apache-2.0
+
+common:
+  tags:
+    - drivers
+    - servo
+
+tests:
+  drivers.servo.pwm:
+    platform_allow:
+      - native_sim
+      - native_sim/native/64
+    integration_platforms:
+      - native_sim
+  drivers.servo.pwm.userspace:
+    extra_configs:
+      - CONFIG_TEST_USERSPACE=y
+    platform_allow:
+      - qemu_x86
+    integration_platforms:
+      - qemu_x86
