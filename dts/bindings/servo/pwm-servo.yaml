@@ -1,0 +1,46 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 Sylvain Mosnier
+# SPDX-License-Identifier: Apache-2.0
+
+description: |
+  Servo motor driven by a PWM pulse.
+
+  The pulse width maps linearly to a position, from min-pulse at min-position
+  to max-pulse at max-position. When max-velocity is set, the servo is a
+  continuous rotation servo and the pulse width maps to a velocity, from
+  -max-velocity at min-pulse to max-velocity at max-pulse.
+
+compatible: "pwm-servo"
+
+include: base.yaml
+
+properties:
+  pwms:
+    required: true
+    type: phandle-array
+    description: PWM specifier driving the servo motor.
+
+  min-pulse:
+    required: true
+    type: int
+    description: Minimum pulse width in nanoseconds.
+
+  max-pulse:
+    required: true
+    type: int
+    description: Maximum pulse width in nanoseconds.
+
+  min-position:
+    type: int
+    default: -90000
+    description: Position in millidegrees at min-pulse.
+
+  max-position:
+    type: int
+    default: 90000
+    description: Position in millidegrees at max-pulse.
+
+  max-velocity:
+    type: int
+    description: |
+      Velocity in millidegrees per second at max-pulse. Setting it makes the
+      servo a continuous rotation servo.
